@@ -1,6 +1,44 @@
+import { useState } from "react";
 import { HiEnvelope, HiMapPin, HiPhone } from "react-icons/hi2";
 
 export const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleWhatsAppRedirect = (e) => {
+    e.preventDefault();
+
+    const phoneNumber = "919137797257"; 
+
+    // Professional, clean WhatsApp message formatting
+    const rawMessage = `Hello Ankita,
+
+I saw your portfolio and would like to connect!
+
+📌 *Sender Details:*
+• *Name:* ${formData.name.trim()}
+• *Email:* ${formData.email.trim()}
+
+💬 *Message:*
+${formData.message.trim()}
+
+---
+_Sent via Portfolio Contact Form_`;
+
+    // Correctly encodes spaces, newlines, and emojis for the URL
+    const encodedMessage = encodeURIComponent(rawMessage);
+    const whatsAppUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+    
+    window.open(whatsAppUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section id="contact" className="relative py-24 bg-bg-primary">
       <div className="max-w-7xl mx-auto px-6">
@@ -60,9 +98,7 @@ export const Contact = () => {
               </div>
               <div>
                 <p className="text-sm font-medium text-text-primary">Location</p>
-                <p className="text-sm text-text-secondary">
-                  India
-                </p>
+                <p className="text-sm text-text-secondary">India</p>
               </div>
             </div>
 
@@ -89,8 +125,8 @@ export const Contact = () => {
 
           {/* RIGHT — Contact Form */}
           <form
-            className="bg-bg-card border border-border
-            rounded-2xl p-8 space-y-6"
+            onSubmit={handleWhatsAppRedirect}
+            className="bg-bg-card border border-border rounded-2xl p-8 space-y-6"
           >
             {/* Name */}
             <div>
@@ -99,7 +135,11 @@ export const Contact = () => {
               </label>
               <input
                 type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Your name"
+                required
                 className="w-full rounded-lg bg-bg-primary
                 border border-border px-4 py-2.5
                 text-sm text-text-primary
@@ -115,7 +155,11 @@ export const Contact = () => {
               </label>
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="you@example.com"
+                required
                 className="w-full rounded-lg bg-bg-primary
                 border border-border px-4 py-2.5
                 text-sm text-text-primary
@@ -131,7 +175,11 @@ export const Contact = () => {
               </label>
               <textarea
                 rows="4"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 placeholder="Write your message..."
+                required
                 className="w-full rounded-lg bg-bg-primary
                 border border-border px-4 py-3
                 text-sm text-text-primary
@@ -141,13 +189,13 @@ export const Contact = () => {
               ></textarea>
             </div>
 
-            {/* Submit */}
+            {/* Submit Button */}
             <button
               type="submit"
               className="inline-flex items-center justify-center
               rounded-full bg-accent px-6 py-3
-              text-sm font-medium text-white
-              transition hover:bg-accent-soft"
+              text-sm font-medium text-white cursor-pointer
+              transition hover:bg-accent-soft w-full sm:w-auto"
             >
               Send Message
             </button>
